@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retro Gierki</title>
+<style>
+body {font-family:'Segoe UI',sans-serif; margin:0; background:#121212; color:#e0e0e0;}
+header {background:linear-gradient(90deg,#ff416c,#ff4b2b); text-align:center; padding:30px;}
+header h1 {color:#fff; font-size:2.5rem; text-shadow:2px 2px #000;}
+header p {color:#fff; margin-top:5px;}
+#search-bar {width:80%; max-width:400px; display:block; margin:20px auto; padding:10px 20px; border-radius:25px; border:none; font-size:1.1rem;}
+nav {text-align:center; margin-bottom:20px;}
+nav button {margin:5px; padding:10px 20px; border:none; border-radius:25px; background:#ff6f61; color:#fff; cursor:pointer;}
+nav button:hover{background:#ff9472;}
+.container {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; padding:20px; max-width:1200px; margin:0 auto;}
+.console-card {background:#1f1f1f; border-radius:15px; overflow:hidden; box-shadow:0 6px 12px rgba(0,0,0,0.5); text-align:center; padding-bottom:10px; transition:0.3s;}
+.console-card:hover{transform:scale(1.05); box-shadow:0 8px 16px rgba(255,111,97,0.5);}
+.console-card img{width:100%; height:150px; object-fit:cover; border-radius:10px;}
+.console-card h3{color:#ffcc00; margin:10px 0 5px 0;}
+.console-card p{margin:5px 10px; font-size:0.9rem;}
+.top-games,.news-feed{max-width:95%; margin:40px auto; background:#1f1f1f; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.4);}
+.top-games h3,.news-feed h2{color:#ffcc00; margin-bottom:15px;}
+.top-games ul{padding-left:20px;}
+.top-games li{margin:5px 0;}
+.news-card{background:#2c2c2c; margin:10px 0; padding:15px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.4);}
+.news-card h4{margin:0 0 5px 0; color:#ffcc00;}
+.news-card p{margin:0;}
+footer{text-align:center; padding:20px; background:#111; color:#aaa; font-size:0.9rem;}
+@media(max-width:480px){header h1{font-size:1.8rem;} #search-bar{width:95%; font-size:1rem;} .console-card img{height:120px;}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎮 Retro Gierki 🎮</h1>
+<p>Przegląd 30 konsol od Magnavox Odyssey do Nintendo Switch 2</p>
+</header>
+
+<input type="text" id="search-bar" placeholder="🔍 Wyszukaj konsolę...">
+
+<nav>
+<button onclick="filterProducer('all')">Wszystkie</button>
+<button onclick="filterProducer('Nintendo')">Nintendo</button>
+<button onclick="filterProducer('Sony')">Sony</button>
+<button onclick="filterProducer('Microsoft')">Microsoft</button>
+<button onclick="filterProducer('Sega')">Sega</button>
+<button onclick="filterProducer('Atari')">Atari</button>
+</nav>
+
+<div class="container" id="console-container">
+
+<!-- 30 Konsol -->
+
+<!-- 1. Magnavox Odyssey -->
+<div class="console-card" data-name="Magnavox Odyssey" data-producer="Magnavox">
+<img src="obrazy/magnavox_odyssey.jpg" alt="Magnavox Odyssey">
+<h3>Magnavox Odyssey</h3>
+<p>1972</p>
+<p>Producent: Magnavox</p>
+<p>Pierwsza domowa konsola w historii.</p>
+</div>
+
+<!-- 2. Atari 2600 -->
+<div class="console-card" data-name="Atari 2600" data-producer="Atari">
+<img src="obrazy/atari2600.jpg" alt="Atari 2600">
+<h3>Atari 2600</h3>
+<p>1977</p>
+<p>Producent: Atari</p>
+<p>Klasyczna konsola z kartridżami, popularna w latach 80.</p>
+</div>
+
+<!-- 3. Intellivision -->
+<div class="console-card" data-name="Intellivision" data-producer="Mattel">
+<img src="obrazy/intellivision.jpg" alt="Intellivision">
+<h3>Intellivision</h3>
+<p>1980</p>
+<p>Producent: Mattel</p>
+<p>Rywal Atari z lepszą grafiką i kontrolerami.</p>
+</div>
+
+<!-- 4. ColecoVision -->
+<div class="console-card" data-name="ColecoVision" data-producer="Coleco">
+<img src="obrazy/colecovision.jpg" alt="ColecoVision">
+<h3>ColecoVision</h3>
+<p>1982</p>
+<p>Producent: Coleco</p>
+<p>Popularna w Ameryce konsola 8-bitowa.</p>
+</div>
+
+<!-- 5. NES -->
+<div class="console-card" data-name="NES" data-producer="Nintendo">
+<img src="obrazy/nes.jpg" alt="NES">
+<h3>Nintendo Entertainment System</h3>
+<p>1983</p>
+<p>Producent: Nintendo</p>
+<p>Kultowa 8-bitowa konsola z Mario i Zelda.</p>
+</div>
+
+<!-- 6. Sega Master System -->
+<div class="console-card" data-name="Sega Master System" data-producer="Sega">
+<img src="obrazy/mastersystem.jpg" alt="Sega Master System">
+<h3>Sega Master System</h3>
+<p>1985</p>
+<p>Producent: Sega</p>
+<p>Konkurent NES z świetną grafiką i Sonic.</p>
+</div>
+
+<!-- 7. TurboGrafx-16 -->
+<div class="console-card" data-name="TurboGrafx-16" data-producer="NEC">
+<img src="obrazy/turbografx16.jpg" alt="TurboGrafx-16">
+<h3>TurboGrafx-16</h3>
+<p>1987</p>
+<p>Producent: NEC</p>
+<p>Konsola 16-bitowa, popularna w Japonii.</p>
+</div>
+
+<!-- 8. Game Boy -->
+<div class="console-card" data-name="Game Boy" data-producer="Nintendo">
+<img src="obrazy/gameboy.jpg" alt="Game Boy">
+<h3>Game Boy</h3>
+<p>1989</p>
+<p>Producent: Nintendo</p>
+<p>Przenośna konsola z Tetrisem i Mario.</p>
+</div>
+
+<!-- 9. SNES -->
+<div class="console-card" data-name="SNES" data-producer="Nintendo">
+<img src="obrazy/snes.jpg" alt="SNES">
+<h3>Super Nintendo Entertainment System</h3>
+<p>1990</p>
+<p>Producent: Nintendo</p>
+<p>Kultowa 16-bitowa konsola z zaawansowaną grafiką.</p>
+</div>
+
+<!-- 10. Sega Genesis -->
+<div class="console-card" data-name="Sega Genesis" data-producer="Sega">
+<img src="obrazy/genesis.jpg" alt="Sega Genesis">
+<h3>Sega Genesis / Mega Drive</h3>
+<p>1988</p>
+<p>Producent: Sega</p>
+<p>Popularny konkurent SNES, Sonic w roli głównej.</p>
+</div>
+
+<!-- 11. Neo Geo -->
+<div class="console-card" data-name="Neo Geo" data-producer="SNK">
+<img src="obrazy/neogeo.jpg" alt="Neo Geo">
+<h3>Neo Geo</h3>
+<p>1990</p>
+<p>Producent: SNK</p>
+<p>Konsola do gier arcade w domu.</p>
+</div>
+
+<!-- 12. PlayStation -->
+<div class="console-card" data-name="PlayStation" data-producer="Sony">
+<img src="obrazy/ps1.jpg" alt="PlayStation">
+<h3>PlayStation</h3>
+<p>1994</p>
+<p>Producent: Sony</p>
+<p>Pierwsza konsola Sony, początek sukcesu.</p>
+</div>
+
+<!-- 13. Nintendo 64 -->
+<div class="console-card" data-name="Nintendo 64" data-producer="Nintendo">
+<img src="obrazy/n64.jpg" alt="Nintendo 64">
+<h3>Nintendo 64</h3>
+<p>1996</p>
+<p>Producent: Nintendo</p>
+<p>Konsola 3D z Mario 64 i Zelda.</p>
+</div>
+
+<div class="console-card" data-name="Game Boy Color" data-producer="Nintendo">
+  <img src="obrazy/gbcolor.jpg" alt="Game Boy Color">
+  <h3>Game Boy Color</h3>
+  <p>1998</p>
+  <p>Producent: Nintendo</p>
+  <p>Przenośna konsola z kolorowym ekranem i bogatą biblioteką gier.</p>
+</div>
+
+<!-- 14. Dreamcast -->
+<div class="console-card" data-name="Dreamcast" data-producer="Sega">
+<img src="obrazy/dreamcast.jpg" alt="Dreamcast">
+<h3>Dreamcast</h3>
+<p>1999</p>
+<p>Producent: Sega</p>
+<p>Innowacyjna konsola z modemem online.</p>
+</div>
+
+<!-- 15. PlayStation 2 -->
+<div class="console-card" data-name="PlayStation 2" data-producer="Sony">
+<img src="obrazy/ps2.jpg" alt="PS2">
+<h3>PlayStation 2</h3>
+<p>2000</p>
+<p>Producent: Sony</p>
+<p>Najlepiej sprzedająca się konsola wszech czasów.</p>
+</div>
+
+<!-- 16. GameCube -->
+<div class="console-card" data-name="GameCube" data-producer="Nintendo">
+<img src="obrazy/gamecube.jpg" alt="GameCube">
+<h3>GameCube</h3>
+<p>2001</p>
+<p>Producent: Nintendo</p>
+<p>Konsola 128-bitowa z mini dyskami.</p>
+</div>
+
+<!-- 17. Xbox -->
+<div class="console-card" data-name="Xbox" data-producer="Microsoft">
+<img src="obrazy/xbox.jpg" alt="Xbox">
+<h3>Xbox</h3>
+<p>2001</p>
+<p>Producent: Microsoft</p>
+<p>Pierwsza konsola Microsoft z Halo.</p>
+</div>
+
+<!-- 18. Game Boy Advance -->
+<div class="console-card" data-name="Game Boy Advance" data-producer="Nintendo">
+<img src="obrazy/gba.jpg" alt="Game Boy Advance">
+<h3>Game Boy Advance</h3>
+<p>2001</p>
+<p>Producent: Nintendo</p>
+<p>Przenośna 32-bitowa konsola z kolorowym ekranem.</p>
+</div>
+
+<!-- 19. Wii -->
+<div class="console-card" data-name="Wii" data-producer="Nintendo">
+<img src="obrazy/wii.jpg" alt="Wii">
+<h3>Wii</h3>
+<p>2006</p>
+<p>Producent: Nintendo</p>
+<p>Rewolucja w sterowaniu ruchem, gry dla każdego.</p>
+</div>
+
+<!-- 20. PS3 -->
+<div class="console-card" data-name="PlayStation 3" data-producer="Sony">
+<img src="obrazy/ps3.jpg" alt="PlayStation 3">
+<h3>PlayStation 3</h3>
+<p>2006</p>
+<p>Producent: Sony</p>
+<p>Trzecia generacja PlayStation, wprowadzenie Blu-ray i PlayStation Network.</p>
+</div>
+
+<!-- 21. Xbox 360 -->
+<div class="console-card" data-name="Xbox 360" data-producer="Microsoft">
+<img src="obrazy/xbox360.jpg" alt="Xbox 360">
+<h3>Xbox 360</h3>
+<p>2005</p>
+<p>Producent: Microsoft</p>
+<p>Konsola drugiej generacji Xbox z obsługą gier HD, Xbox Live i ogromną biblioteką tytułów.</p>
+</div>
+
+<!-- 22. PS4 -->
+<div class="console-card" data-name="PlayStation 4" data-producer="Sony">
+<img src="obrazy/ps4.jpg" alt="PlayStation 4">
+<h3>PlayStation 4</h3>
+<p>2013</p>
+<p>Producent: Sony</p>
+<p>Czwarta generacja PlayStation, gry w 1080p, streaming i duża biblioteka tytułów.</p>
+</div>
+
+<!-- 23. Xbox One -->
+<div class="console-card" data-name="Xbox One" data-producer="Microsoft">
+<img src="obrazy/xboxone.jpg" alt="Xbox One">
+<h3>Xbox One</h3>
+<p>2013</p>
+<p>Producent: Microsoft</p>
+<p>Kolejna generacja Xbox z obsługą Kinect i Xbox Live.</p>
+</div>
+
+<!-- 24. Wii U -->
+<div class="console-card" data-name="Wii U" data-producer="Nintendo">
+<img src="obrazy/wiiu.jpg" alt="Wii U">
+<h3>Wii U</h3>
+<p>2012</p>
+<p>Producent: Nintendo</p>
+<p>Konsola hybrydowa z innowacyjnym GamePadem, kontynuacja Wii.</p>
+</div>
+
+<div class="console-card" data-name="Xbox One S" data-producer="Microsoft">
+  <img src="obrazy/xboxones.jpg" alt="Xbox One S">
+  <h3>Xbox One S</h3>
+  <p>2016</p>
+  <p>Producent: Microsoft</p>
+  <p>Odświeżona wersja Xbox One z obsługą 4K i HDR.</p>
+</div>
+
+<div class="console-card" data-name="Xbox One X" data-producer="Microsoft">
+  <img src="obrazy/xboxonex.jpg" alt="Xbox One X">
+  <h3>Xbox One X</h3>
+  <p>2017</p>
+  <p>Producent: Microsoft</p>
+  <p>Najmocniejsza wersja Xbox One, gry w 4K i HDR.</p>
+</div>
+
+<!-- 25. Nintendo Switch -->
+<div class="console-card" data-name="Nintendo Switch" data-producer="Nintendo">
+<img src="obrazy/switch.jpg" alt="Nintendo Switch">
+<h3>Nintendo Switch</h3>
+<p>2017</p>
+<p>Producent: Nintendo</p>
+<p>Hybrydowa konsola stacjonarno-przenośna z bestsellerowymi tytułami jak Zelda i Mario.</p>
+</div>
+
+<!-- 26. Nintendo Switch 2 -->
+<div class="console-card" data-name="Nintendo Switch 2" data-producer="Nintendo">
+<img src="obrazy/switch2.jpg" alt="Nintendo Switch 2">
+<h3>Nintendo Switch 2</h3>
+<p>2025</p>
+<p>Producent: Nintendo</p>
+<p>Hybrydowa konsola nowej generacji.</p>
+</div>
+
+<!-- 27. PlayStation 5 -->
+<div class="console-card" data-name="PlayStation 5" data-producer="Sony">
+<img src="obrazy/ps5.jpg" alt="PlayStation 5">
+<h3>PlayStation 5</h3>
+<p>2020</p>
+<p>Producent: Sony</p>
+<p>Najnowsza generacja Sony, gry w 4K i ray tracing.</p>
+</div>
+
+<!-- 28. Xbox Series X -->
+<div class="console-card" data-name="Xbox Series X" data-producer="Microsoft">
+<img src="obrazy/xboxsx.jpg" alt="Xbox Series X">
+<h3>Xbox Series X</h3>
+<p>2020</p>
+<p>Producent: Microsoft</p>
+<p>Najmocniejsza konsola Xbox nowej generacji, gry w 4K i 120fps.</p>
+</div>
+
+<!-- 29. Xbox Series S -->
+<div class="console-card" data-name="Xbox Series S" data-producer="Microsoft">
+<img src="obrazy/xboxss.jpg" alt="Xbox Series S">
+<h3>Xbox Series S</h3>
+<p>2020</p>
+<p>Producent: Microsoft</p>
+<p>Mniejsza wersja Series X, kompaktowa, gry w 1440p.</p>
+</div>
+
+<!-- 30. PlayStation VR2 -->
+<div class="console-card" data-name="PlayStation VR2" data-producer="Sony">
+<img src="obrazy/psvr2.jpg" alt="PlayStation VR2">
+<h3>PlayStation VR2</h3>
+<p>2023</p>
+<p>Producent: Sony</p>
+<p>Wirtualna rzeczywistość nowej generacji dla PS5.</p>
+</div>
+
+</div>
+
+<div class="top-games">
+<h3>🎮 Najpopularniejsze gry</h3>
+<ul>
+<li>Super Mario Bros (NES)</li>
+<li>Tetris (Game Boy)</li>
+<li>Grand Theft Auto V (PS3/PS4)</li>
+<li>Minecraft (Multi)</li>
+<li>The Legend of Zelda: Breath of the Wild (Switch)</li>
+<li>Halo (Xbox)</li>
+<li>Sonic the Hedgehog (Genesis)</li>
+<li>God of War (PS4)</li>
+<li>Cyberpunk 2077 (Multi)</li>
+<li>Animal Crossing: New Horizons (Switch)</li>
+</ul>
+</div>
+
+<div class="news-feed">
+<h2>📰 Retro Portal Wiadomości</h2>
+<div class="news-card">
+<h4>Nowy klasyk wraca!</h4>
+<p>Atari 2600 odnowione z nowymi grami retro.</p>
+</div>
+<div class="news-card">
+<h4>Premiera PS5</h4>
+<p>Najnowsza konsola Sony bije rekordy sprzedaży.</p>
+</div>
+<div class="news-card">
+<h4>Switch 2 nadchodzi!</h4>
+<p>Hybrydowa konsola Nintendo nowej generacji zostanie wydana w 2025.</p>
+</div>
+</div>
+
+<footer>
+Retro Gierki © 2025
+</footer>
+
+<script>
+const consoleCards = document.querySelectorAll('.console-card');
+const searchInput = document.getElementById('search-bar');
+
+searchInput.addEventListener('input', () => {
+  const filter = searchInput.value.toLowerCase();
+  consoleCards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    card.style.display = name.includes(filter) ? 'block' : 'none';
+  });
+});
+
+function filterProducer(producer){
+  consoleCards.forEach(card => {
+    if(producer==='all' || card.dataset.producer===producer){
+      card.style.display='block';
+    } else {
+      card.style.display='none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
